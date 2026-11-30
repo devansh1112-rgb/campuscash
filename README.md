@@ -108,11 +108,10 @@ This project is designed to use Firebase's no-cost Spark quotas for a small acad
 
 ## Team
 - Devansh Saraswat — 1024180039
-- Rushil Goel — 1024180032
-- Sahajpreet Singh Bedi — 1024180061
+
 
 Course: UCT512 — Cloud Computing
-Faculty: Dr. Shivani Goswami, Assistant Professor
+Faculty: Dr. Samya muhuri, Assistant Professor
 
 ## Limitations / future scope
 - Current authentication is email/password; password reset and profile management can be added.
