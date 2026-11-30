@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCash | Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">₹</span><span>CampusCash</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav active" href="#dashboard">▦ &nbsp; Dashboard</a>
+      <a class="nav" href="#transactions">↔ &nbsp; Transactions</a>
+      <a class="nav" href="#budget">◎ &nbsp; Budget</a>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><div class="avatar" id="avatar">S</div><div><b id="user-label">Student</b><small id="user-email">Not signed in</small></div></div>
+        <button class="btn ghost full" id="logout-btn" hidden>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">PERSONAL FINANCE WORKSPACE</p><h1>Student dashboard</h1></div><div class="top-actions"><span class="cloud-pill">☁ Cloud synced</span><button class="btn primary" id="add-top">＋ Add expense</button></div></header>
+
+      <section id="auth-panel" class="auth-card">
+        <div><p class="eyebrow">WELCOME TO CAMPUSCASH</p><h2>Manage your money smarter.</h2><p class="muted">Sign in or create a student account to securely save your expenses in the cloud.</p></div>
+        <div class="auth-fields"><input id="email" type="email" placeholder="Email address"><input id="password" type="password" placeholder="Password (6+ characters)"><div class="auth-buttons"><button class="btn primary" id="signin">Sign in</button><button class="btn secondary" id="signup">Create account</button></div><p id="auth-message" class="message"></p></div>
+      </section>
+
+      <section id="app-content" hidden>
+        <div class="welcome-row"><div><h2 id="welcome">Welcome back!</h2><p class="muted">Here is your spending overview.</p></div><div class="month-label" id="month-label"></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">₹</span><p>Total spent this month</p><h2 id="total-spent">₹0</h2><small class="muted">Based on your recorded expenses</small></article>
+          <article class="stat-card"><span class="stat-icon green">↗</span><p>Monthly budget</p><h2 id="budget-value">₹0</h2><small class="muted">Your spending limit</small></article>
+          <article class="stat-card"><span class="stat-icon orange">◎</span><p>Budget remaining</p><h2 id="remaining">₹0</h2><small class="muted" id="budget-status">Set a budget to begin</small></article>
+          <article class="stat-card"><span class="stat-icon blue">▤</span><p>Transactions</p><h2 id="transaction-count">0</h2><small class="muted">All recorded expenses</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>Spending by category</h3><p class="muted">Where your money goes</p></div></div><div class="chart-wrap"><canvas id="category-chart"></canvas></div></article>
+          <article class="panel budget-panel" id="budget"><div class="panel-head"><div><h3>Monthly budget</h3><p class="muted">Keep your spending on track</p></div></div><form id="budget-form" class="budget-form"><label for="budget-input">Set budget (₹)</label><div class="inline-form"><input id="budget-input" type="number" min="1" placeholder="e.g. 8000" required><button class="btn primary">Save</button></div></form><div class="progress-track"><div id="budget-progress"></div></div><p class="muted" id="budget-caption">No budget set yet.</p></article>
+        </div>
+        <article class="panel transactions" id="transactions"><div class="panel-head"><div><h3>Recent transactions</h3><p class="muted">Your latest recorded expenses</p></div><button class="btn secondary" id="add-inline">＋ Add new</button></div><div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="expense-list"><tr><td colspan="5" class="empty">Sign in to view your transactions.</td></tr></tbody></table></div></article>
+      </section>
+      <footer>CampusCash · UCT512 Cloud Computing Project · Student Expense Tracker</footer>
+    </main>
+  </div>
+
+  <dialog id="expense-dialog"><form id="expense-form" ><div class="dialog-head"><div><p class="eyebrow">NEW TRANSACTION</p><h2>Add an expense</h2></div><button type="button" class="close" id="close-dialog">×</button></div><label>Description<input id="description" required maxlength="70" placeholder="e.g. Lunch at cafeteria"></label><label>Amount (₹)<input id="amount" required type="number" min="1" step="0.01" placeholder="e.g. 150"></label><label>Category<select id="category"><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Health</option><option>Other</option></select></label><label>Date<input id="expense-date" type="date" required></label><button class="btn primary full" id="save-expense" type="submit">Save expense</button><p id="expense-message" class="message"></p></form></dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
